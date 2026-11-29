@@ -1,20 +1,25 @@
-<!---
-
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
-
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
--->
-
 ## How it works
 
-Explain how your project works
+This project implements an 8-bit configurable exact and approximate multiplier with a 32-bit multiply-accumulate (MAC) unit.
+
+The design accepts two 8-bit operands, A and B. The mode input selects either exact multiplication or approximate multiplication.
+
+The approximate multiplier rounds the exact product to the nearest multiple of 16.
+
+The MAC unit accumulates the selected multiplication result when enabled. The accumulator can also be reset.
 
 ## How to test
 
-Explain how to use your project
+The design can be tested using the Tiny Tapeout Cocotb testbench.
+
+The tests cover:
+- Exact multiplication
+- Approximate multiplication
+- MAC accumulation in exact mode
+- MAC accumulation in approximate mode
+- Accumulator reset
+- Output selection and byte selection
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+No external hardware is required. The design can be controlled and its outputs observed using the Tiny Tapeout input and output pins.
