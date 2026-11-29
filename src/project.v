@@ -47,18 +47,18 @@ module tt_um_vaishnavipatil5_configurable_multiplier_mac (
     // OPERAND REGISTERS
     // =========================================
 
-    always @(posedge clk) begin
-        if (rst) begin
-            operand_a <= 8'd0;
-            operand_b <= 8'd0;
-        end
-        else if (load_operand) begin
-            if (uio_in[0] == 1'b0)
-                operand_a <= ui_in;
-            else
-                operand_b <= ui_in;
-        end
+   always @(posedge clk) begin
+    if (!rst_n) begin
+        operand_a <= 8'd0;
+        operand_b <= 8'd0;
     end
+    else if (load_operand) begin
+        if (uio_in[0] == 1'b0)
+            operand_a <= ui_in;
+        else
+            operand_b <= ui_in;
+    end
+end
 
     // =========================================
     // CONFIGURABLE MAC
