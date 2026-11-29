@@ -1,7 +1,7 @@
 # Tiny Tapeout project information
 project:
   title: "Customizable Exact and Approximate Multiplier with MAC"
-  author: "Afra Feroz, Vaishnavi Patil"
+  author: "Afra Feroz, Vaishnavi Patil, Dr. Ramavenkateshwaran, RV College of Engineering "
   discord: ""
   description: "An 8-bit configurable exact and approximate multiplier with a 32-bit multiply-accumulate unit."
   language: "Verilog"
