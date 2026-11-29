@@ -1,42 +1,78 @@
-![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
+Configurable Exact and Approximate Multiplier with Multiply-Accumulate (MAC)
 
-# Tiny Tapeout Verilog Project Template
+Tiny Tapeout submission, SKY130 130nm, SKY-26e shuttle
 
-- [Read the documentation for project](docs/info.md)
+- "Read the full project documentation" (docs/info.md)
+- "View the project repository" (https://github.com/vaishnavipatil5/customizable-exact-approximate-multiplier-mac)
 
-## What is Tiny Tapeout?
+What is this?
 
-Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital and analog designs manufactured on a real chip.
+This project implements an 8-bit configurable exact and approximate multiplier with a 32-bit Multiply-Accumulate (MAC) unit.
 
-To learn more and get started, visit https://tinytapeout.com.
+A multiplier performs multiplication of two binary operands to generate a product. The proposed design supports both exact and approximate multiplication, allowing the user to select the required operating mode.
 
-## Set up your Verilog project
+In exact mode, the design produces the mathematically correct multiplication result. In approximate mode, the product is rounded to the nearest multiple of 16 to demonstrate reduced-precision multiplication.
 
-1. Add your Verilog files to the `src` folder.
-2. Edit the [info.yaml](info.yaml) and update information about your project, paying special attention to the `source_files` and `top_module` properties. If you are upgrading an existing Tiny Tapeout project, check out our [online info.yaml migration tool](https://tinytapeout.github.io/tt-yaml-upgrade-tool/).
-3. Edit [docs/info.md](docs/info.md) and add a description of your project.
-4. Adapt the testbench to your design. See [test/README.md](test/README.md) for more information.
+The MAC unit accumulates the selected multiplication results into a 32-bit accumulator, supporting repeated multiply-accumulate operations.
 
-The GitHub action will automatically build the ASIC files using [LibreLane](https://www.zerotoasiccourse.com/terminology/librelane/).
+The complete design was implemented through the Tiny Tapeout SKY130 digital ASIC flow, generating a final GDSII layout suitable for shuttle submission.
 
-## Enable GitHub actions to build the results page
+Design summary
 
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
+- Architecture: 8-bit configurable multiplier with MAC
+- Function: Exact and approximate multiplication with accumulation
+- Operand width: 8 bits
+- Product width: 16 bits
+- Accumulator width: 32 bits
+- Multiplication modes: Exact and approximate
+- Approximation: Rounding to the nearest multiple of 16
+- Accumulation: 32-bit multiply-accumulate operation
+- Output: Product or accumulator selection
+- Output interface: 8-bit output with byte selection
+- HDL: Verilog
+- Technology: SKY130 130nm
+- Target: Tiny Tapeout SKY-26e
+- Top module: "tt_um_vaishnavipatil5_configurable_multiplier_mac"
+- Implementation: RTL-to-GDSII
+- Verification: RTL simulation and gate-level simulation
 
-## Resources
+How does it work?
 
-- [FAQ](https://tinytapeout.com/faq/)
-- [Digital design lessons](https://tinytapeout.com/digital_design/)
-- [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
-- [Join the community](https://tinytapeout.com/discord)
-- [Build your design locally](https://www.tinytapeout.com/guides/local-hardening/)
+The design accepts two 8-bit input operands, A and B.
 
-## What next?
+In exact multiplication mode, the operands are multiplied to produce an exact 16-bit product.
 
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
+In approximate multiplication mode, the exact product is rounded to the nearest multiple of 16. This provides a simple approximate multiplication implementation.
+
+The mode selection input determines which multiplication result is selected.
+
+The MAC unit receives the selected product and adds it to the 32-bit accumulator whenever the accumulation enable signal is activated.
+
+The accumulator can be reset independently, and the output selection logic allows either the multiplication product or accumulated result to be observed.
+
+Since the output interface is 8 bits wide, byte selection is used to access different portions of the 16-bit product or 32-bit accumulator.
+
+Thus, the overall architecture combines:
+
+Exact Multiplier + Approximate Multiplier + Mode Selection + 32-bit Accumulator + Output Selection
+
+What is Tiny Tapeout?
+
+Tiny Tapeout is an educational project that makes it easier and more affordable to manufacture small digital and analog designs on real silicon.
+
+To learn more, visit:
+
+https://tinytapeout.com/
+
+Project Team
+
+This project was executed by
+Afra Feroz, Vaishnavi Patil, and Dr. Ramavenkateshwaran 
+RV College of Engineering (RVCE), Bengaluru
+
+Resources
+
+- "Tiny Tapeout" (https://tinytapeout.com/)
+- "Tiny Tapeout FAQ" (https://tinytapeout.com/faq/)
+- "Digital Design Lessons" (https://tinytapeout.com/digital_design/)
+- "Build Your Design Locally" (https://www.tinytapeout.com/guides/local-hardening/)
