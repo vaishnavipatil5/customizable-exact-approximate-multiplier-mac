@@ -19,9 +19,8 @@ async def load_operand(dut, value, select):
     await pulse(dut, (1 << 1) | select)
 
 
-async def read_output(dut, accum_select=0, byte_select=0):
-    """Read one selected output byte."""
-    control = (accum_select << 5) | (byte_select << 6)
+async def read_output(dut, accum_select=0, byte_select=0, mode=0):
+    control = (mode << 2) | (accum_select << 5) | (byte_select << 6)
     dut.uio_in.value = control
     await Timer(1, unit="ns")
     return int(dut.uo_out.value)
@@ -60,8 +59,8 @@ async def test_multiplier_mac(dut):
     # Approximate multiplication: expected result = 32
     dut.uio_in.value = 1 << 2
     await Timer(1, unit="ns")
-    assert await read_output(dut, 0, 0) == 32
-
+    assert await read_output(dut, 0, 0, mode=1) == 32
+    
     # Reset accumulator
     await pulse(dut, 1 << 4)
 
